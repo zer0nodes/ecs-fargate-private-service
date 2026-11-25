@@ -1,0 +1,12 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
