@@ -28,3 +28,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: docker build --platform linux/amd64 -t shortener:ci app
+
+  terraform:
+    name: terraform
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: hashicorp/setup-terraform@v4
+      - run: terraform fmt -check -diff -recursive infra
+      - run: terraform -chdir=infra/registry init -backend=false -input=false
+      - run: terraform -chdir=infra/registry validate
