@@ -1,0 +1,2 @@
+aws_region    = "eu-north-1"
+allowed_cidrs = ["203.0.113.10/32"]
