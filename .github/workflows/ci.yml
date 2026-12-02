@@ -39,3 +39,5 @@ jobs:
       - run: terraform fmt -check -diff -recursive infra
       - run: terraform -chdir=infra/registry init -backend=false -input=false
       - run: terraform -chdir=infra/registry validate
+      - run: terraform -chdir=infra/service init -backend=false -input=false
+      - run: terraform -chdir=infra/service validate
