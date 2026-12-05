@@ -25,7 +25,7 @@ Write-Output "Checking region $Region with AWS profile $($env:AWS_PROFILE ?? 'de
 $findings = @(
     Find-Leftover "tagged resource" "resourcegroupstaggingapi", "get-resources",
         "--tag-filters", "Key=Project,Values=ecs-fargate-private-service",
-        "--query", "ResourceTagMappingList[?!starts_with(ResourceARN,'arn:aws:ecr:')].ResourceARN"
+        "--query", "ResourceTagMappingList[?!starts_with(ResourceARN,'arn:aws:ecr:') && !starts_with(ResourceARN,'arn:aws:ecs:') && !contains(ResourceARN,':vpc-endpoint/') && !contains(ResourceARN,':security-group-rule/')].ResourceARN"
     Find-Leftover "load balancer" "elbv2", "describe-load-balancers",
         "--query", "LoadBalancers[].LoadBalancerArn"
     Find-Leftover "VPC endpoint" "ec2", "describe-vpc-endpoints",
