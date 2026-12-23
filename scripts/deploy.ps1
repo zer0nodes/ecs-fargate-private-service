@@ -43,11 +43,12 @@ terraform -chdir="$serviceStack" apply deploy.tfplan
 
 $cluster = terraform -chdir="$serviceStack" output -raw cluster_name
 $service = terraform -chdir="$serviceStack" output -raw service_name
+$taskDefinition = terraform -chdir="$serviceStack" output -raw task_definition_arn
 $state = ""
 do {
     Start-Sleep -Seconds 10
     $previous = $state
-    $state = aws ecs describe-services --cluster $cluster --services $service --region $Region --query "services[0].deployments[0].rolloutState" --output text
+    $state = aws ecs describe-services --cluster $cluster --services $service --region $Region --query "services[0].deployments[?taskDefinition=='$taskDefinition'].rolloutState | [0]" --output text
     if ($state -ne $previous) {
         Write-Output "$(Get-Date -Format HH:mm:ss) rolloutState $state"
     }
